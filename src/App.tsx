@@ -2,6 +2,7 @@ import { motion, useScroll, useTransform, useReducedMotion } from "motion/react"
 import { useRef } from "react";
 import { Cta } from "@/components/Cta";
 import { Card } from "@/components/Card";
+import { Marquee } from "@/components/Marquee";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import type { SiteContent } from "@/content";
@@ -220,16 +221,35 @@ function Credentials() {
   );
 }
 
+/** Pisahkan di koma, kecuali koma di dalam tanda kurung. */
+const splitSkills = (t: string) => t.split(/,\s*(?![^()]*\))/).map((x) => x.trim()).filter(Boolean);
+
 function Skills() {
   const c = useContent();
   return (
     <Section id="skills" title={c.skills.title}>
-      <div className="grid gap-4 md:grid-cols-2">
-        {c.skills.items.map((a, i) => (
-          <Reveal key={a.title} delay={(i % 2) * 0.06} className="h-full">
-            <Card title={a.title} text={a.text} className="p-6" />
-          </Reveal>
-        ))}
+      <div className="space-y-14 md:space-y-16">
+        {c.skills.items.map((g, gi) => {
+          const tags = splitSkills(g.text);
+          const reps = Math.max(1, Math.ceil(8 / tags.length));
+          const list = Array.from({ length: reps }, () => tags).flat();
+          return (
+            <Reveal key={g.title}>
+              <h3 className="text-center text-3xl font-semibold tracking-tight text-strong md:text-4xl">{g.title}</h3>
+              <Marquee className="mt-6" duration={Math.max(28, list.length * 4.5)} reverse={gi % 2 === 1}>
+                {list.map((t, i) => (
+                  <span
+                    key={t + i}
+                    className="flex items-center gap-3 whitespace-nowrap rounded-full bg-gradient-to-br from-raised/70 to-transparent px-6 py-3 text-lg text-text"
+                  >
+                    <span className={`size-2 rounded-full ${i % 2 === 0 ? "bg-mint" : "bg-cyan"}`} />
+                    {t}
+                  </span>
+                ))}
+              </Marquee>
+            </Reveal>
+          );
+        })}
       </div>
     </Section>
   );

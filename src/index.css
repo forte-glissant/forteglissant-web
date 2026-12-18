@@ -44,3 +44,16 @@ html, body { overflow-x: clip; }
   -webkit-background-clip: text;
   background-clip: text;
 }
+
+/* Marquee (Skills) */
+.mq { overflow: hidden; -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent); }
+.mq-track { display: flex; width: max-content; animation: mq-scroll var(--mq-dur, 40s) linear infinite; }
+.mq-reverse { animation-direction: reverse; }
+.mq:hover .mq-track { animation-play-state: paused; }
+@keyframes mq-scroll { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .mq { -webkit-mask-image: none; mask-image: none; }
+  .mq-track { animation: none; width: auto; justify-content: center; }
+  .mq-group { flex-wrap: wrap; justify-content: center; }
+  .mq-copy { display: none; }
+}
