@@ -111,3 +111,8 @@ export const contact = {
   title: "Let’s Build Something Unforgettable",
   lede: "Open to collaborations in entertainment technology, show systems and applied AI.",
 };
+
+export const defaultContent = {
+  profile, nav, impact, statement, disciplines, work, experience, ai, credentials, skills, contact,
+};
+export type SiteContent = typeof defaultContent;

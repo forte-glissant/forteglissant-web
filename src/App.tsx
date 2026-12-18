@@ -4,9 +4,11 @@ import { Cta } from "@/components/Cta";
 import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
-import * as c from "@/content";
+import type { SiteContent } from "@/content";
+import { ContentProvider, useContent } from "@/lib/content-context";
 
 function Nav() {
+  const c = useContent();
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
       <nav className="flex items-center gap-1 rounded-full border border-line bg-surface/80 py-2 pl-6 pr-2 backdrop-blur-xl md:gap-3">
@@ -25,6 +27,7 @@ function Nav() {
 }
 
 function Hero() {
+  const c = useContent();
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
@@ -64,6 +67,7 @@ function Hero() {
 }
 
 function Impact() {
+  const c = useContent();
   return (
     <Section title={c.impact.title} lede={c.impact.lede}>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -92,6 +96,7 @@ function Impact() {
 }
 
 function Statement() {
+  const c = useContent();
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start 85%", "end 25%"] });
   return (
@@ -116,6 +121,7 @@ function StatementLine({ line, i, total, progress }: { line: string; i: number; 
 }
 
 function Disciplines() {
+  const c = useContent();
   return (
     <Section title={c.disciplines.title} lede={c.disciplines.lede}>
       <div className="grid gap-5 md:grid-cols-2">
@@ -129,7 +135,7 @@ function Disciplines() {
   );
 }
 
-function WorkCard({ item }: { item: (typeof c.work.items)[number] }) {
+function WorkCard({ item }: { item: SiteContent["work"]["items"][number] }) {
   const ref = useRef<HTMLDivElement>(null);
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start end", "end start"] });
@@ -148,6 +154,7 @@ function WorkCard({ item }: { item: (typeof c.work.items)[number] }) {
 }
 
 function Work() {
+  const c = useContent();
   return (
     <Section id="work" title={c.work.title} lede={c.work.lede}>
       <div className="grid gap-x-6 gap-y-14 md:grid-cols-2">
@@ -162,6 +169,7 @@ function Work() {
 }
 
 function Experience() {
+  const c = useContent();
   return (
     <Section id="experience" title={c.experience.title} lede={c.experience.lede}>
       <div>
@@ -183,6 +191,7 @@ function Experience() {
 }
 
 function Ai() {
+  const c = useContent();
   return (
     <Section id="ai" title={c.ai.title} lede={c.ai.lede}>
       <p className="mb-10 max-w-3xl text-lg text-text/80">{c.ai.note}</p>
@@ -198,6 +207,7 @@ function Ai() {
 }
 
 function Credentials() {
+  const c = useContent();
   return (
     <Section id="credentials" title={c.credentials.title}>
       <div className="grid gap-4 md:grid-cols-2">
@@ -212,6 +222,7 @@ function Credentials() {
 }
 
 function Skills() {
+  const c = useContent();
   return (
     <Section id="skills" title={c.skills.title}>
       <div className="grid gap-4 md:grid-cols-2">
@@ -226,6 +237,7 @@ function Skills() {
 }
 
 function Contact() {
+  const c = useContent();
   return (
     <section id="contact" className="relative isolate overflow-hidden">
       <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[60vh] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-action/15 blur-[140px]" />
@@ -249,7 +261,7 @@ function Contact() {
 
 export default function App() {
   return (
-    <>
+    <ContentProvider>
       <Nav />
       <main>
         <Hero />
@@ -266,6 +278,6 @@ export default function App() {
       <footer className="border-t border-line px-6 py-10 text-center text-base text-muted md:px-10">
         © 2026 Forte Glissant. All rights reserved.
       </footer>
-    </>
+    </ContentProvider>
   );
 }
