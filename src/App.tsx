@@ -240,18 +240,31 @@ function Contact() {
   const c = useContent();
   return (
     <section id="contact" className="relative isolate overflow-hidden">
-      <div className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[60vh] w-[60vw] -translate-x-1/2 -translate-y-1/2 rounded-full bg-action/15 blur-[140px]" />
-      <div className="mx-auto flex w-full max-w-[1320px] flex-col items-start gap-8 px-6 py-32 md:px-10 md:py-48">
-        <Reveal from="scale">
-          <h2 className="max-w-4xl text-5xl font-semibold tracking-tight text-strong md:text-8xl">{c.contact.title}</h2>
-        </Reveal>
-        <Reveal delay={0.1}>
-          <p className="max-w-2xl text-xl text-muted md:text-2xl">{c.contact.lede}</p>
-        </Reveal>
-        <Reveal delay={0.2}>
-          <div className="flex flex-wrap items-center gap-6">
-            <Cta label="Connect On LinkedIn" href={c.profile.linkedin} external />
-            <a href="#top" className="text-lg text-muted transition-colors hover:text-strong">Back To Top</a>
+      <div className="pointer-events-none absolute right-[10%] top-1/2 -z-10 h-[60vh] w-[50vw] -translate-y-1/2 rounded-full bg-action/15 blur-[140px]" />
+      <div className="mx-auto grid w-full max-w-[1320px] items-center gap-12 px-6 py-24 md:px-10 md:py-40 lg:grid-cols-[1.25fr_1fr]">
+        <div className="flex flex-col items-start gap-8">
+          <Reveal from="scale">
+            <h2 className="text-5xl font-semibold tracking-tight text-strong md:text-7xl xl:text-8xl">{c.contact.title}</h2>
+          </Reveal>
+          <Reveal delay={0.1}>
+            <p className="max-w-2xl text-xl text-muted md:text-2xl">{c.contact.lede}</p>
+          </Reveal>
+          <Reveal delay={0.2}>
+            <div className="flex flex-wrap items-center gap-6">
+              <Cta label="Connect On LinkedIn" href={c.profile.linkedin} external />
+              <a href="#top" className="text-lg text-muted transition-colors hover:text-strong">Back To Top</a>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal from="right" delay={0.15} className="hidden lg:block">
+          <div className="relative mx-auto aspect-[4/5] w-full max-w-[460px] overflow-hidden rounded-3xl border border-line">
+            <img
+              src="/img/fg-portrait-hq.webp"
+              alt="Forte Glissant"
+              loading="lazy"
+              className="h-full w-full object-cover object-[70%_20%] opacity-90"
+            />
+            <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg via-transparent to-transparent" />
           </div>
         </Reveal>
       </div>
