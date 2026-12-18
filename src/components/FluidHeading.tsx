@@ -21,7 +21,7 @@ export function FluidHeading({ text, className = "" }: { text: string; className
     const canvas = canvasRef.current!;
     const main = canvas.getContext("2d");
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduce || !main) {
+    if (!main) {
       h1.dataset.static = "true";
       return;
     }
@@ -131,7 +131,7 @@ export function FluidHeading({ text, className = "" }: { text: string; className
       a.globalCompositeOperation = "source-over";
       a.clearRect(0, 0, W, H);
       a.drawImage(T, 0, 0, W, H);
-      const p = (t / 9000) % 1;
+      const p = reduce ? 0.5 : (t / 9000) % 1;
       const bw = W * 0.45;
       const bx = -bw + p * (W + bw * 2);
       const gr = a.createLinearGradient(bx, 0, bx + bw, 0);
