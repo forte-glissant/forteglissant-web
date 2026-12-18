@@ -27,10 +27,10 @@ export function FluidHeading({ text, className = "" }: { text: string; className
     }
 
     const make = () => document.createElement("canvas");
-    const T = make(), Tc = make(), Tm = make(), M = make(), A = make(), B = make();
-    const all = [canvas, T, Tc, Tm, M, A, B];
+    const T = make(), M = make(), A = make();
+    const all = [canvas, T, M, A];
     const c = Object.fromEntries(
-      [["T", T], ["Tc", Tc], ["Tm", Tm], ["M", M], ["A", A], ["B", B]].map(([k, v]) => [k as string, (v as HTMLCanvasElement).getContext("2d")!]),
+      [["T", T], ["M", M], ["A", A]].map(([k, v]) => [k as string, (v as HTMLCanvasElement).getContext("2d")!]),
     );
     const hasSpacing = "letterSpacing" in main;
     h1.style.letterSpacing = hasSpacing ? "-0.02em" : "0";
@@ -83,17 +83,15 @@ export function FluidHeading({ text, className = "" }: { text: string; className
       const g = c.T.createLinearGradient(PAD, 0, PAD + textW, 0);
       g.addColorStop(0, FROM);
       g.addColorStop(1, TO);
-      for (const k of ["T", "Tc", "Tm"] as const) c[k].clearRect(0, 0, W, H);
+      c.T.clearRect(0, 0, W, H);
       drawLines(c.T, g, lines, font);
-      drawLines(c.Tc, "#19e3ff", lines, font);
-      drawLines(c.Tm, "#ff3d9a", lines, font);
       c.M.clearRect(0, 0, W, H);
     };
 
     const stamp = (x: number, y: number, rad: number) => {
       const g = c.M.createRadialGradient(x, y, 0, x, y, rad);
-      g.addColorStop(0, "rgba(0,0,0,0.95)");
-      g.addColorStop(0.55, "rgba(0,0,0,0.5)");
+      g.addColorStop(0, "rgba(0,0,0,1)");
+      g.addColorStop(0.6, "rgba(0,0,0,0.9)");
       g.addColorStop(1, "rgba(0,0,0,0)");
       c.M.globalCompositeOperation = "source-over";
       c.M.fillStyle = g;
@@ -109,7 +107,7 @@ export function FluidHeading({ text, className = "" }: { text: string; className
         last = null;
         return;
       }
-      const rad = Math.max(70, fs * 0.9);
+      const rad = Math.max(60, fs * 0.75);
       if (last) {
         const d = Math.hypot(x - last[0], y - last[1]);
         const n = Math.max(1, Math.ceil(d / (rad * 0.25)));
@@ -123,45 +121,22 @@ export function FluidHeading({ text, className = "" }: { text: string; className
       if (!running) return;
       // Jejak memudar pelan, menyerupai cairan yang mengendap.
       c.M.globalCompositeOperation = "destination-out";
-      c.M.fillStyle = "rgba(0,0,0,0.035)";
+      c.M.fillStyle = "rgba(0,0,0,0.008)";
       c.M.fillRect(0, 0, W, H);
 
-      // Lapisan diam: pita gradien menyapu antara outline dan isi.
+      // Warna penuh sebagai keadaan normal; jejak kursor MENGHAPUS warna
+      // sehingga outline di bawahnya terlihat.
       const a = c.A;
       a.globalCompositeOperation = "source-over";
       a.clearRect(0, 0, W, H);
       a.drawImage(T, 0, 0, W, H);
-      const p = reduce ? 0.5 : (t / 9000) % 1;
-      const bw = W * 0.45;
-      const bx = -bw + p * (W + bw * 2);
-      const gr = a.createLinearGradient(bx, 0, bx + bw, 0);
-      gr.addColorStop(0, "rgba(0,0,0,0)");
-      gr.addColorStop(0.5, "rgba(0,0,0,0.85)");
-      gr.addColorStop(1, "rgba(0,0,0,0)");
-      a.globalCompositeOperation = "destination-in";
-      a.fillStyle = gr;
-      a.fillRect(0, 0, W, H);
-
-      // Lapisan kursor: tepi terpecah warna, tampak hanya di dalam huruf & jejak.
-      const b = c.B;
-      const ab = Math.max(1.5, fs * 0.022);
-      b.globalCompositeOperation = "source-over";
-      b.clearRect(0, 0, W, H);
-      b.globalAlpha = 0.9;
-      b.drawImage(Tc, -ab, 0, W, H);
-      b.drawImage(Tm, ab, 0, W, H);
-      b.globalAlpha = 1;
-      b.drawImage(T, 0, 0, W, H);
-      b.globalCompositeOperation = "destination-in";
-      b.filter = "blur(7px)";
-      b.drawImage(M, 0, 0, W, H);
-      b.filter = "none";
+      a.globalCompositeOperation = "destination-out";
+      a.filter = "blur(7px)";
+      a.drawImage(M, 0, 0, W, H);
+      a.filter = "none";
 
       main.clearRect(0, 0, W, H);
-      main.globalAlpha = 0.9;
       main.drawImage(A, 0, 0, W, H);
-      main.globalAlpha = 1;
-      main.drawImage(B, 0, 0, W, H);
       raf = requestAnimationFrame(frame);
     };
 

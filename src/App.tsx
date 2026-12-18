@@ -16,7 +16,7 @@ function Nav() {
         <a href="#top" className="mr-2 whitespace-nowrap text-lg font-semibold text-strong">Forte Glissant</a>
         <div className="hidden items-center gap-6 lg:flex">
           {c.nav.map((n) => (
-            <a key={n.href} href={n.href} className="whitespace-nowrap text-lg text-muted transition-colors hover:text-strong">
+            <a key={n.href} href={n.href} className="whitespace-nowrap text-lg text-dim transition-colors hover:text-strong">
               {n.label}
             </a>
           ))}
@@ -51,17 +51,14 @@ function Hero() {
         <p className="text-xl text-muted md:text-2xl">{c.profile.role}</p>
         <FluidHeading
           text={c.profile.title}
-          className="mt-4 max-w-[16ch] text-[clamp(44px,8.2vw,132px)] font-semibold leading-[1.04] tracking-tight"
+          className="mt-4 max-w-[866px] text-[clamp(40px,5.8vw,84px)] font-semibold leading-[1.08] tracking-tight"
         />
-        <p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted md:text-2xl">{c.profile.lede}</p>
+        <p className="mt-6 max-w-[519px] text-[15px] leading-relaxed text-dim">{c.profile.lede}</p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
-          <Cta label="View Selected Work" href="#work" />
-          <a href="#contact" className="rounded-lg border border-line px-5 py-3 text-lg font-medium text-strong transition-colors hover:border-action/50">
-            Get In Touch
-          </a>
+          <Cta label="Get In Touch" href="#contact" />
         </div>
       </motion.div>
-      <div className="absolute bottom-8 left-6 flex items-center gap-3 text-base text-muted md:left-10">
+      <div className="absolute bottom-8 left-6 flex items-center gap-3 text-base text-dim md:left-10">
         Scroll To Explore <span className="h-px w-14 bg-line" />
       </div>
     </section>
@@ -116,7 +113,7 @@ function StatementLine({ line, i, total, progress }: { line: string; i: number; 
   const start = (i / total) * 0.7;
   const opacity = useTransform(progress, [start, start + 0.25], [0.18, 1]);
   return (
-    <motion.h2 style={{ opacity }} className="text-3xl font-semibold leading-tight tracking-tight text-strong md:text-6xl">
+    <motion.h2 style={{ opacity }} className="text-3xl font-semibold leading-tight tracking-tight text-action md:text-6xl">
       {line}
     </motion.h2>
   );
@@ -178,11 +175,11 @@ function Experience() {
         {c.experience.items.map((r) => (
           <Reveal key={r.role + r.years}>
             <div className="grid gap-3 border-t border-line py-9 md:grid-cols-[220px_1fr] md:gap-10">
-              <p className="text-lg text-muted">{r.years}</p>
+              <p className="text-lg text-mint">{r.years}</p>
               <div>
                 <h3 className="text-2xl font-semibold text-strong md:text-3xl">{r.role}</h3>
-                <p className="mt-1 text-lg text-action">{r.org}</p>
-                <p className="mt-3 max-w-3xl text-lg leading-relaxed text-muted">{r.text}</p>
+                <p className="mt-1 text-lg text-cyan">{r.org}</p>
+                <p className="mt-3 max-w-3xl text-xl leading-relaxed text-muted">{r.text}</p>
               </div>
             </div>
           </Reveal>
@@ -196,7 +193,7 @@ function Ai() {
   const c = useContent();
   return (
     <Section id="ai" title={c.ai.title} lede={c.ai.lede}>
-      <p className="mb-10 max-w-3xl text-lg text-text/80">{c.ai.note}</p>
+      <p className="mb-10 max-w-3xl text-lg text-mint/80">{c.ai.note}</p>
       <div className="grid gap-5 md:grid-cols-2">
         {c.ai.items.map((a, i) => (
           <Reveal key={a.title} from="right" delay={i * 0.08} className="h-full">
@@ -215,7 +212,7 @@ function Credentials() {
       <div className="grid gap-4 md:grid-cols-2">
         {c.credentials.items.map((a, i) => (
           <Reveal key={a.title} delay={(i % 2) * 0.06} className="h-full">
-            <Card title={a.title} text={a.text} className="p-6" />
+            <Card title={a.title} text={a.text} className="p-6" textClassName={i % 2 === 0 ? "text-mint/80" : "text-cyan"} />
           </Reveal>
         ))}
       </div>

@@ -9,6 +9,9 @@
   --color-strong: #f3f6fd;
   --color-muted: #8a97b8;
   --color-action: #3781fc;
+  --color-mint: #37fccb;
+  --color-cyan: #00aaff;
+  --color-dim: #868686;
   --color-action-hover: #5596fc;
   --color-line: rgb(255 255 255 / 0.08);
 }
