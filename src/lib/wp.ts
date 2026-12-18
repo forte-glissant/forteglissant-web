@@ -1,7 +1,7 @@
 import { defaultContent, type SiteContent } from "@/content";
 
-// Alamat WordPress (backend). Setelah cutover DNS: VITE_WP_URL=https://cms.forteglissant.com
-const WP_URL = (import.meta.env.VITE_WP_URL as string | undefined) ?? "https://forteglissant.com";
+// Alamat WordPress (backend headless). Bisa ditimpa lewat VITE_WP_URL.
+const WP_URL = (import.meta.env.VITE_WP_URL as string | undefined) ?? "https://cms.forteglissant.com";
 const SLUG = "site-content";
 const CACHE_KEY = "fg-site-content-v1";
 
