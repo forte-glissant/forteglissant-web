@@ -5,6 +5,7 @@ import { Card } from "@/components/Card";
 import { Reveal } from "@/components/Reveal";
 import { Section } from "@/components/Section";
 import type { SiteContent } from "@/content";
+import { FluidHeading } from "@/components/FluidHeading";
 import { ContentProvider, useContent } from "@/lib/content-context";
 
 function Nav() {
@@ -48,9 +49,10 @@ function Hero() {
       <div className="absolute inset-0 -z-10 bg-gradient-to-b from-bg/60 via-bg/40 to-bg" />
       <motion.div style={{ y: textY, opacity: fade }} className="mx-auto w-full max-w-[1320px] px-6 pb-28 pt-28 md:px-10 md:pb-0">
         <p className="text-xl text-muted md:text-2xl">{c.profile.role}</p>
-        <h1 className="mt-4 max-w-[16ch] bg-gradient-to-r from-[#2960ef] to-[#18e84f] bg-clip-text text-[clamp(44px,8.2vw,132px)] font-semibold leading-[1.04] tracking-tight text-transparent">
-          {c.profile.title}
-        </h1>
+        <FluidHeading
+          text={c.profile.title}
+          className="mt-4 max-w-[16ch] text-[clamp(44px,8.2vw,132px)] font-semibold leading-[1.04] tracking-tight"
+        />
         <p className="mt-8 max-w-2xl text-xl leading-relaxed text-muted md:text-2xl">{c.profile.lede}</p>
         <div className="mt-10 flex flex-wrap items-center gap-4">
           <Cta label="View Selected Work" href="#work" />

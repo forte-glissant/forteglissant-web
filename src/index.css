@@ -30,3 +30,14 @@ section[id] { scroll-margin-top: 96px; }
 
 /* Elemen reveal yang belum tampil digeser ke samping; jangan perlebar halaman. */
 html, body { overflow-x: clip; }
+
+/* Judul hero: outline dulu; isi berwarna dilukis canvas (FluidHeading). */
+/* paint-order: stroke di bawah isi, supaya garis dalam kontur font variabel tersembunyi. */
+.fluid-h1 { color: rgb(8 9 11 / 0.92); -webkit-text-stroke: 3px rgb(230 236 250 / 0.55); paint-order: stroke fill; }
+.fluid-h1[data-static="true"] {
+  color: transparent;
+  -webkit-text-stroke: 0;
+  background: linear-gradient(90deg, #2960ef, #18e84f);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
