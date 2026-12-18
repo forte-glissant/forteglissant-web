@@ -11,6 +11,7 @@
   --color-action: #3781fc;
   --color-mint: #37fccb;
   --color-cyan: #00aaff;
+  --color-rule: #8a97b8;
   --color-dim: #868686;
   --color-action-hover: #5596fc;
   --color-line: rgb(255 255 255 / 0.08);
@@ -40,7 +41,7 @@ html, body { overflow-x: clip; }
 .fluid-h1[data-static="true"] {
   color: transparent;
   -webkit-text-stroke: 0;
-  background: linear-gradient(90deg, #2960ef, #18e84f);
+  background: linear-gradient(90deg, #2960ef, #37fc75);
   -webkit-background-clip: text;
   background-clip: text;
 }

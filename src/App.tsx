@@ -13,7 +13,7 @@ function Nav() {
   const c = useContent();
   return (
     <header className="fixed inset-x-0 top-4 z-50 flex justify-center px-4">
-      <nav className="flex items-center gap-1 rounded-full border border-line bg-surface/80 py-2 pl-6 pr-2 backdrop-blur-xl md:gap-3">
+      <nav className="flex items-center gap-1 rounded-full border border-line bg-[#101217]/30 py-2 pl-6 pr-2 backdrop-blur-xl md:gap-3">
         <a href="#top" className="mr-2 whitespace-nowrap text-lg font-semibold text-strong">Forte Glissant</a>
         <div className="hidden items-center gap-6 lg:flex">
           {c.nav.map((n) => (
@@ -69,17 +69,17 @@ function Hero() {
 function Impact() {
   const c = useContent();
   return (
-    <Section title={c.impact.title} lede={c.impact.lede}>
+    <Section title={c.impact.title} lede={c.impact.lede} bordered center>
       <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
         {c.impact.items.map((m, i) => (
           <Reveal key={m.label} delay={i * 0.08} className="h-full">
-            <div className="flex h-full flex-col justify-between gap-6 rounded-2xl border border-line bg-gradient-to-b from-raised/60 to-surface p-7">
-              <p className="bg-gradient-to-r from-[#2960ef] to-[#18e84f] bg-clip-text text-5xl font-semibold tracking-tight text-transparent md:text-6xl">{m.value}</p>
+            <div className="flex h-full flex-col justify-between gap-6 rounded-2xl bg-gradient-to-br from-raised/60 to-transparent p-7">
+              <p className="bg-gradient-to-r from-[#2960ef] to-[#37fc75] bg-clip-text text-5xl font-semibold tracking-tight text-transparent md:text-6xl">{m.value}</p>
               <div>
                 <p className="text-lg leading-snug text-text">{m.label}</p>
                 <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/10">
                   <motion.div
-                    className="h-full rounded-full bg-gradient-to-r from-[#2960ef] to-[#18e84f]"
+                    className="h-full rounded-full bg-gradient-to-r from-[#2960ef] to-[#37fc75]"
                     initial={{ width: 0 }}
                     whileInView={{ width: "100%" }}
                     viewport={{ once: true }}
@@ -114,7 +114,7 @@ function StatementLine({ line, i, total, progress }: { line: string; i: number; 
   const start = (i / total) * 0.7;
   const opacity = useTransform(progress, [start, start + 0.25], [0.18, 1]);
   return (
-    <motion.h2 style={{ opacity }} className="text-3xl font-semibold leading-tight tracking-tight text-action md:text-6xl">
+    <motion.h2 style={{ opacity }} className="text-3xl font-semibold leading-tight tracking-tight md:text-6xl bg-gradient-to-r from-action to-[#37fc75] bg-clip-text text-transparent">
       {line}
     </motion.h2>
   );
@@ -123,7 +123,7 @@ function StatementLine({ line, i, total, progress }: { line: string; i: number; 
 function Disciplines() {
   const c = useContent();
   return (
-    <Section title={c.disciplines.title} lede={c.disciplines.lede}>
+    <Section title={c.disciplines.title} lede={c.disciplines.lede} bordered>
       <div className="grid gap-5 md:grid-cols-2">
         {c.disciplines.items.map((d, i) => (
           <Reveal key={d.title} from="scale" delay={i * 0.08} className="h-full">
@@ -171,15 +171,15 @@ function Work() {
 function Experience() {
   const c = useContent();
   return (
-    <Section id="experience" title={c.experience.title} lede={c.experience.lede}>
+    <Section id="experience" title={c.experience.title} lede={c.experience.lede} bordered>
       <div>
         {c.experience.items.map((r) => (
           <Reveal key={r.role + r.years}>
             <div className="grid gap-3 border-t border-line py-9 md:grid-cols-[220px_1fr] md:gap-10">
-              <p className="text-lg text-mint">{r.years}</p>
+              <p className="text-lg text-cyan">{r.years}</p>
               <div>
                 <h3 className="text-2xl font-semibold text-strong md:text-3xl">{r.role}</h3>
-                <p className="mt-1 text-lg text-cyan">{r.org}</p>
+                <p className="mt-1 text-lg text-mint">{r.org}</p>
                 <p className="mt-3 max-w-3xl text-xl leading-relaxed text-muted">{r.text}</p>
               </div>
             </div>
@@ -194,7 +194,7 @@ function Ai() {
   const c = useContent();
   return (
     <Section id="ai" title={c.ai.title} lede={c.ai.lede}>
-      <p className="mb-10 max-w-3xl text-lg text-mint/80">{c.ai.note}</p>
+      <p className="mb-[50px] max-w-[1050px] bg-gradient-to-r from-cyan/80 to-[#37fc75] bg-clip-text text-2xl font-semibold leading-snug text-transparent md:text-[30px]">{c.ai.note}</p>
       <div className="grid gap-5 md:grid-cols-2">
         {c.ai.items.map((a, i) => (
           <Reveal key={a.title} from="right" delay={i * 0.08} className="h-full">
@@ -209,7 +209,7 @@ function Ai() {
 function Credentials() {
   const c = useContent();
   return (
-    <Section id="credentials" title={c.credentials.title}>
+    <Section id="credentials" title={c.credentials.title} bordered>
       <div className="grid gap-4 md:grid-cols-2">
         {c.credentials.items.map((a, i) => (
           <Reveal key={a.title} delay={(i % 2) * 0.06} className="h-full">
@@ -227,7 +227,7 @@ const splitSkills = (t: string) => t.split(/,\s*(?![^()]*\))/).map((x) => x.trim
 function Skills() {
   const c = useContent();
   return (
-    <Section id="skills" title={c.skills.title}>
+    <Section id="skills" title={c.skills.title} bordered>
       <div className="space-y-14 md:space-y-16">
         {c.skills.items.map((g, gi) => {
           const tags = splitSkills(g.text);
@@ -307,7 +307,7 @@ export default function App() {
         <Skills />
         <Contact />
       </main>
-      <footer className="border-t border-line px-6 py-10 text-center text-base text-muted md:px-10">
+      <footer className="border-t border-rule px-6 py-10 text-center text-base text-cyan md:px-10">
         © 2026 Forte Glissant. All rights reserved.
       </footer>
     </ContentProvider>

@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
  */
 const PAD = 56;
 const FROM = "#2960ef";
-const TO = "#18e84f";
+const TO = "#37fc75";
 
 export function FluidHeading({ text, className = "" }: { text: string; className?: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
